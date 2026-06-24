@@ -1,0 +1,54 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Request Status Update</title>
+</head>
+<body>
+    <table cellspacing="0" cellpadding="0" border="0" width="100%">
+        <tr>
+            <td bgcolor="#3498db" align="left" style="padding: 20px;">
+                <h1 style="color: #fff;">Phase Status Request Approval Alert</h1>
+            </td>
+        </tr>
+        <tr>
+            <td align="left" style="padding: 20px;">
+                <p>Dear Stakeholder,</p>
+                <p>We are pleased to inform you that the request mentioned below has been approved, and automated status updates have been applied to the requested phases.</p>           
+                <h2>Request Information:</h2>
+                <table cellspacing="0" cellpadding="0" border="1" width="100%">
+                    <tr>
+                        <td style="padding: 10px; background-color: whitesmoke">Request ID</td>
+                        <td style="padding: 10px;">@prmRequestId</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 10px; background-color: whitesmoke">Requestor Name</td>
+                        <td style="padding: 10px;">@prmRequestorName</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 10px; background-color: whitesmoke">Status Requested</td>
+                        <td style="padding: 10px;">@prmRequestedStatus</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 10px;background-color:whitesmoke">Requested Date</td>
+                        <td style="padding: 10px;">@prmRequestedDate</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 10px; vertical-align:top; background-color: whitesmoke">Phases Approved</td>
+                        <td style="padding: 10px;">
+                            <table cellspacing="0" cellpadding="0" border="0" width="100%">
+                               @prmPhasesAffected                              
+                            </table>                            
+                        </td>
+                    </tr>                   
+                </table>
+            </td>
+        </tr>       
+    </table>
+    <div align="left" style="padding-left: 20px;">
+        <p>If you have any questions or need further assistance, please feel free to contact System Administrator.</p>
+        <p>Best Regards,</p>
+        <p>Acero Building Systems</p>
+    </div>
+</body>
+</html>

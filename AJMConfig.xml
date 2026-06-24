@@ -1,0 +1,106 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Project ProjectName ="AJM" TargetNamespace="DataAccessLogic.Queries" >
+  
+  <Query ClassName="MTRREVISED" IsActive ="T">
+    SELECT * FROM MTR_REVISED where JobCode = 'GE-A0563'
+  </Query>
+
+  <Query ClassName="SUBCONTPAYMENTSUMMARY" IsActive ="T">
+    select * from SubContPaymentSummary
+  </Query>
+  <Query ClassName="ENQUIRYSCHEDULE" IsActive ="T">
+    select * from EnquirySchedule
+  </Query>
+  <Query ClassName="JOBWEIGHTSUMMARY" IsActive ="T">
+	  SELECT BuildingCode
+	  ,PhaseCode
+	  ,PhaseStatus
+	  ,FinanceStatus
+	  ,PhaseDescription
+	  ,MfgUnitCode
+	  ,EstimatedWeight
+	  ,BOMWeight
+	  ,ShippedWeight
+	  ,CurrentApprovalStatus
+	  ,RequestId
+	  FROM JobWeightSummary
+  </Query>
+  
+  <Query ClassName="APPROVALWEIGHTSUMMARY" IsActive ="T">
+    SELECT  ph.BuildingCode
+    ,ph.PhaseCode
+    ,ph.PhaseRevision
+    ,ph.EstimatedWeight
+    ,pheng.BOMWeight
+    FROM  WorkflowTrans rwfTrans
+    Left join Request req on rwfTrans.ReqId = req.Id
+    Left join RequestDetails reqDtl on req.Id = reqDtl.RequestId
+    Left join Phases ph on ph.PhaseCode = reqDtl.TargetPhaseCode and ph.PhaseRevision = reqDtl.TargetPhaseRev
+    LEFT JOIN PhaseEngInfo pheng ON ph.PhaseCode = pheng.PhaseCode
+    AND ph.PhaseRevision = pheng.PhaseEngRev
+    --WHERE rwfTrans.Id = 309
+  </Query>
+
+  <Query ClassName="ACTIVITYCONFIGLIST" IsActive ="T">
+    SELECT actConfg.Id
+    ,act.ActivityName
+    ,actActn.ActionName
+    ,stsActn.StatusCode AS SourceDesiredStatus
+    ,actConfg.Department
+    ,actConfg.SourceType
+    FROM ActivityConfig actConfg
+    LEFT JOIN Activities act ON actConfg.ActivityId = act.Id
+    LEFT JOIN ActivityActions actActn ON actConfg.ActivityActionId = actActn.Id
+    LEFT JOIN StatusConfig stsActn ON actConfg.SourceDesiredStatus = stsActn.Id
+    AND actConfg.IsActive = stsActn.IsActive
+    WHERE actConfg.IsActive = 1
+    ORDER BY act.ActivityName , actConfg.SortOrder
+  </Query>
+
+  <Query ClassName ="QUOTESEARCH" IsActive="T">
+    SELECT Q.Id
+    ,Q.HOQCode
+    ,Q.InquiryStatus
+    ,Q.QuoteRevision
+    ,emp.EmpName AS SalesEngineer
+    ,Q.QuoteReceivedDate
+    ,Q.RevisionNotes
+    ,soff.OfficeName AS SalesOffice
+    ,roff.OfficeName AS RegionalOffice
+    FROM inquiries q
+    LEFT JOIN OfficeLookups soff ON q.SalesOfficeId = soff.Id
+    LEFT JOIN OfficeLookups roff ON q.RegionalOfficeId = roff.Id
+    LEFT JOIN EmpLookups emp ON q.SaleEngineerId = emp.Id
+    order by id desc
+  </Query>
+
+	<Query ClassName ="QUOTEPIVOT" IsActive="T">
+		SELECT
+		i.Id AS InquiryId,
+		cr.Country AS CountryName,
+		el.EmpName AS EmployeeName,
+		i.AreaPrefix,
+		i.QuoteYear,
+		i.HOQ_Number,
+		i.HOQCode,
+		i.QuoteRevision,
+		i.QuoteReceivedDate,
+		i.SALESMANAGERID,
+		i.SALEENGINEERID,
+		i.EstEngineerId,
+		i.QuoteReleasedDate,
+		i.InquiryType,
+		i.InquiryStatus,
+		i.ConvertedToJobCode
+		FROM [PimProd].[dbo].[Inquiries] i
+		INNER JOIN [PimProd].[dbo].[CountryRegions] cr
+		ON i.AreaPrefix = cr.CountryCode
+		INNER JOIN [PimProd].[dbo].[EmpLookups] el
+		ON  i.SALESMANAGERID = el.Id
+		WHERE i.IsActive = 1
+		AND el.IsActive = 1
+		<!--AND el.EmpType = @EmpType
+		AND i.QuoteReceivedDate >= @StartDate
+		AND i.QuoteReceivedDate <= @EndDate-->
+	</Query>
+</Project>

@@ -1,0 +1,297 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>AJM Building Status Change Alert</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+        body, table, td, p {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            width: 100% !important;
+            -webkit-text-size-adjust: 100%;
+            -ms-text-size-adjust: 100%;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #ffffff;
+        }
+
+        table {
+            border-collapse: collapse;
+        }
+        .phase-col {
+            min-width: 120px;
+            width: 120px;
+            white-space: nowrap;
+            background-color: #f3f3f3 !important;
+        }       
+        .col-earlier {
+            background-color: #f3f3f3 !important;
+        }
+        .text-center {
+            text-align: center !important;  
+        }
+        .header {
+            background-color: #008dcf;
+            color: #ffffff;
+            font-size: 22px;
+            font-weight: bold;
+            padding: 16px 18px;
+        }
+
+        .content {
+            padding: 16px 18px 8px 18px;
+            color: #333333;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 6px;
+            margin-bottom: 8px;
+        }
+
+        .data-table-wrapper {
+            padding: 0 18px 18px 18px;
+        }
+
+        .data-table {
+            width: 100%;
+            border: 1px solid #d0d0d0;
+            font-size: 13px;
+        }
+
+            .data-table th {
+                background-color: #DAE9F7;
+                padding: 8px 6px;
+                text-align: left;
+                border-bottom: 1px solid #d0d0d0;
+                border-right: 1px solid #d0d0d0;
+                font-weight: bold;
+                /*white-space: nowrap; */
+            }
+
+            .data-table td {
+                padding: 8px 6px;
+                border-bottom: 1px solid #e5e5e5;
+                border-right: 1px solid #e5e5e5;
+                vertical-align: top;
+            }
+
+                .data-table th:last-child,
+                .data-table td:last-child {
+                    border-right: none;
+                }
+
+            .data-table tr:nth-child(even) td {
+                background-color: #fafafa;
+            }
+
+        .status-red {
+            color: #e30613;
+            font-weight: bold;
+        }
+
+        .footer-note {
+            padding: 0 18px 18px 18px;
+            font-size: 12px;
+            color: #555555;
+        }
+
+        /* Legend / abbreviations */
+        .abbr-outer {
+            width: 100%;
+        }
+
+        .abbr-inner {
+            max-width: 420px; /* keeps legend compact on large screens */
+            width: 100%;
+        }
+
+        .abbr-section-title {
+            font-weight: bold;
+            font-size: 15px;
+            margin-bottom: 6px;
+        }
+
+        .abbr-table {
+            width: 100%;
+            font-size: 12px;
+            color: #555555;
+        }
+
+            .abbr-table td {
+                padding: 2px 0;
+            }
+
+        .abbr-term {
+            width: 35%;
+            font-style: italic;
+            white-space: nowrap;
+        }
+
+        /* Outer container padding (for Outlook + others) */
+        .outer-container {
+            padding-left: 25px;
+            padding-right: 25px;
+        }
+
+        /* Simple mobile tweaks */
+        @media screen and (max-width: 600px) {
+            .outer-container {
+                padding-left: 10px !important;
+                padding-right: 10px !important;
+            }
+
+            .header, .content, .data-table-wrapper, .footer-note {
+                padding-left: 10px !important;
+                padding-right: 10px !important;
+            }
+
+            .data-table th, .data-table td {
+                font-size: 12px;
+                padding: 6px 4px;
+            }
+
+            .abbr-inner {
+                max-width: 100% !important;
+                width: 100% !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Full-width background -->
+    <center style="width: 100%; background-color: #ffffff;">
+
+        <!-- Full-width container with side padding -->
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" class="outer-container">
+            <tr>
+                <td align="center">
+
+                    <!-- Main email box (centered, max-width, with border) -->
+                    <table role="presentation" cellpadding="0" cellspacing="0" width="100%"
+                           style="max-width: 900px; background-color: #ffffff;
+                                  border-top: 4px solid #008dcf;
+                                  border-left: 1px solid #d0d0d0;
+                                  border-right: 1px solid #d0d0d0;
+                                  border-bottom: 1px solid #d0d0d0;">
+
+                        <!-- Header -->
+                        <tr>
+                            <td class="header">
+                                AJM Building Status Change Alert
+                            </td>
+                        </tr>
+
+                        <!-- Intro -->
+                        <tr>
+                            <td class="content">
+                                <p style="margin-bottom: 10px;">Dear Stakeholder,</p>
+                                <p>                                    
+                                    Please note that the red-highlighted items below reflect recent status updates made in the Acero Job Management System (AJM) for the specified job Building's. This is a system-generated message for your attention.
+                                </p>
+                            </td>
+                        </tr>
+
+                        <!-- Update Details title -->
+                        <tr>
+                            <td class="content" style="padding-bottom: 6px;">
+                                <div class="section-title">Update Details:</div>
+                            </td>
+                        </tr>
+
+                        <!-- Data table -->
+                        <tr>
+                            <td class="data-table-wrapper">
+                                <table class="data-table" role="presentation" cellpadding="0" cellspacing="0" width="100%"
+                                       style="border:1px solid #d0d0d0; border-collapse:collapse;">
+                                    <thead>
+                                        <tr>
+                                            <th>Building</th>
+                                            <th>Earlier Status</th>
+                                            <th>Current Status</th>
+                                            <th>Scheduled Date</th>
+                                            <th>Completed Date</th>
+                                            <th>Updated Date</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {{ROWS}}
+                                    </tbody>
+                                </table>
+                            </td>
+                        </tr>
+
+                        <!-- Updated by -->
+                        <tr>
+                            <td class="footer-note" style="padding-top: 4px;">
+                                <p style="margin-top: 0; margin-bottom: 0;">
+                                    Updated by: <strong>{{UPDATED_BY_NAME}}</strong>
+                                    (<a href="mailto:{{UPDATED_BY_EMAIL}}" style="color:#008dcf; text-decoration:none;">
+                                        {{UPDATED_BY_EMAIL}}
+                                    </a>)
+                                </p>
+                            </td>
+                        </tr>
+                        <br />
+                        <!-- Abbreviations / Legend -->
+                        <tr>
+                            <td class="footer-note">
+                                <div class="abbr-section-title">Abbreviations:</div>
+
+                                <!-- Outer full-width row -->
+                                <table class="abbr-outer" role="presentation" cellpadding="0" cellspacing="0" width="100%">
+                                    <tr>
+                                        <td align="left">
+                                            <!-- Inner table with max width (keeps columns close together on big screens) -->
+                                            <table class="abbr-inner" role="presentation" cellpadding="0" cellspacing="0" width="100%" style="max-width:420px;">
+                                                <tr>
+                                                    <td>
+                                                        <table class="abbr-table" role="presentation">                                                          
+                                                            <tr>
+                                                                <td class="abbr-term">Building:</td>
+                                                                <td>The Building ID of a Job.</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td class="abbr-term">Earlier Status:</td>
+                                                                <td>The status before change.</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td class="abbr-term">Current Status:</td>
+                                                                <td>The updated status.</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td class="abbr-term">Scheduled Date:</td>
+                                                                <td>The building scheduled to complete on.</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td class="abbr-term">Completed Date:</td>
+                                                                <td>The actual completed date.</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td class="abbr-term">Updated Date:</td>
+                                                                <td>The date and time when the user changed the status.</td>
+                                                            </tr>
+                                                        </table>
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                    </table>
+                    <!-- /Main email box -->
+                </td>
+            </tr>
+        </table>
+        <!-- /Outer container -->
+    </center>
+</body>
+</html>

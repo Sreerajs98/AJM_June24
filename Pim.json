@@ -1,0 +1,7 @@
+﻿{
+"Server": "MSSQLEXP",
+"Database": "PIM",
+"UserName": "sa",
+"Password": "hello",
+"Storage": "192.168.0.1"
+}

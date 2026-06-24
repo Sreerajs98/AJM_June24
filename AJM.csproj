@@ -1,0 +1,89 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<OutputType>WinExe</OutputType>
+		<TargetFramework>net9.0-windows</TargetFramework>
+		<Nullable>enable</Nullable>
+		<UseWindowsForms>true</UseWindowsForms>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<ForceDesignerDpiUnaware>true</ForceDesignerDpiUnaware>
+		<ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+		<ApplicationIcon>AJMIcon.ico</ApplicationIcon>
+		<CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+		<Title>AJM</Title>
+		<Configurations>Debug;Release;AJM_TEST_CONFIG;AJM_PROD_CONFIG</Configurations>
+	</PropertyGroup>
+
+	<PropertyGroup>
+		<Product>AJM</Product>
+		<Title>AJM</Title>
+		<PackageId>AJM</PackageId>
+		<AssemblyName>AJM</AssemblyName>
+		<PlatformTarget>AnyCPU</PlatformTarget>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='AJM_PROD_CONFIG|AnyCPU'">
+	  <Optimize>True</Optimize>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='AJM_TEST_CONFIG|AnyCPU'">
+	  <Optimize>True</Optimize>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<Compile Remove="Security\CORE_2\**;Security\EXTENDED\QUERIES\**;Security\UI_Forms\**;UI_Forms\CustomForms\WorkBooksMerger_UI.cs;UI_Forms\CustomForms\WorkBooksMerger_UI.Designer.cs" />
+		<EmbeddedResource Remove="Security\CORE_2\**;Security\EXTENDED\QUERIES\**;Security\UI_Forms\**;UI_Forms\CustomForms\WorkBooksMerger_UI.resx" />
+		<None Remove="Security\CORE_2\**;Security\EXTENDED\QUERIES\**;Security\UI_Forms\**" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Content Include="AJM.dll.config">
+		  <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+		<Content Include="AJMIcon.ico" />
+		<Content Include="DEPENDENCIES\Templates\Emails_Templates\*.html">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+		<Compile Remove="EXTENDED\BLL\UI_BLL\ActivityPlanner\ACTIVITYPLAN_OP04_BDG_BLL.cs" />
+		<None Remove="App.config" />
+		<Content Include="DEPENDENCIES\Templates\MTRREVISED_PRMV2.xlsm">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="DevExpress.Win" Version="25.2.6" />
+		<PackageReference Include="DevExpress.Win.Design" Version="25.2.6" PrivateAssets="all" />
+		<PackageReference Include="DevExpress.Win.Dialogs" Version="25.2.6" />
+		<PackageReference Include="DevExpress.Win.Spreadsheet" Version="25.2.6" />
+		<PackageReference Include="GenericUtilsLib" Version="1.0.0.2" />
+		<PackageReference Include="Microsoft.Data.SqlClient" Version="7.0.1" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore" Version="9.0.17" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Abstractions" Version="9.0.17" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Analyzers" Version="9.0.17" />
+		<PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+		<PackageReference Include="System.Configuration.ConfigurationManager" Version="9.0.15" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Folder Include="Security\CORE\ENTITIES\QUERIES\" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Compile Update="Properties\Settings.Designer.cs">
+			<DesignTimeSharedInput>True</DesignTimeSharedInput>
+			<AutoGen>True</AutoGen>
+			<DependentUpon>Settings.settings</DependentUpon>
+		</Compile>
+		<Compile Update="UI_Forms\Activities\BULKACTIVITYPLAN_BDG_UI.cs">
+		  <SubType>Form</SubType>
+		</Compile>
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Update="Properties\Settings.settings">
+			<Generator>SettingsSingleFileGenerator</Generator>
+			<LastGenOutput>Settings.Designer.cs</LastGenOutput>
+		</None>
+	</ItemGroup>
+</Project>

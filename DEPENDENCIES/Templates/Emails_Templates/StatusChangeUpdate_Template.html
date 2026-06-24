@@ -1,0 +1,64 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Phase Status Change Alert</title>
+</head>
+<body>
+    <table cellspacing="0" cellpadding="0" border="0" width="100%">
+        <tr>
+            <td bgcolor="#3498db" align="left" style="padding: 20px;">
+                <h1 style="color: #fff;">AJM Phase Status Change Alert </h1>
+            </td>
+        </tr>
+        <tr>
+            <td align="left" style="padding: 20px;">
+                <p>Dear Stakeholder,</p>
+                <p>Please be informed that the following status update has been made in the Acero Job Management System (AJM) to the specified job, building, or phase. This is a system-generated email for your attention.</p>
+                <h2>Update Details:</h2>
+                <table cellspacing="0" cellpadding="0" border="1" width="100%">
+                    <tr>
+                        <td style="padding: 10px; background-color: whitesmoke">Updated By</td>
+                        <td style="padding: 10px;">@prmUPDATEDBY</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 10px; background-color: whitesmoke">Updated Date</td>
+                        <td style="padding: 10px;">@prmUPDATEDATE</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 10px; background-color: whitesmoke">Earlier Status</td>
+                        <td style="padding: 10px;">@prmOLDSTATUS</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 10px;background-color:whitesmoke">Updated Status</td>
+                        <td style="padding: 10px;">@prmNEWSTATUS</td>
+                    </tr>
+                    @prmActionDate                 
+                    <tr>
+                        <td style="padding: 10px; vertical-align:top; background-color: whitesmoke">Building / Phase</td>
+                        <td style="padding: 10px;">
+                            <table cellspacing="0" cellpadding="0" border="0" width="100%">
+                                @prmTARGETSOURCE
+                                <!-- Add more rows for additional phases as needed
+                                 <tr>
+                                    <td>AE-2034-01-101</td>
+                                 </tr>
+                                -->
+                            </table>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 10px; background-color: whitesmoke">Status Change Originator Email</td>
+                        <td style="padding: 10px;">@prmSTATUSCHANGER_EMAIL</td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+    <div align="left" style="padding-left: 20px;">
+        <p>If you have any questions or need further assistance, please feel free to contact System Administrator.</p>
+        <p>Best Regards,</p>
+        <p>Acero Building Systems</p>
+    </div>
+</body>
+</html>

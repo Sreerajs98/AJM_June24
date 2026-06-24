@@ -1,0 +1,281 @@
+﻿/*------------------------------------  
+  Author Name: Raz Muhammad Afridi.
+------------------------------------*/
+using System;
+using System.Windows.Forms;
+using DevExpress.XtraEditors;
+using DevExpress.XtraEditors.Controls;
+using GenericUtils.SearchControls;
+using AJM.Properties;
+using AJM.Entities;
+using AJM.UtilityClasses;
+using AJM.BusinessLogicLayer;
+using Securities.BusinessLogicLayer;
+using Securities.Entities;
+using System.Collections.Generic;
+using DevExpress.XtraGrid.Views.Grid;
+using DevExpress.Utils.Menu;
+using GenericUtils.CustomEventsAndDeligates;
+using GenericUtils;
+
+namespace AJM.UI_Forms
+{
+    public partial class WORKFLOWROLE_UI : XtraForm
+    {
+        int? InMemId = null;
+
+        public WORKFLOWROLE_UI()
+        {
+            InitializeComponent();            
+            InitControls();
+            this.SetControlsReadOnly(true);
+        }
+        
+        #region "UserInterface Interactions"
+        
+        private void InitControls()
+        {
+            gcWorkflowUsers.DataSource = new List<WORKFLOWUSER>();
+            gclmnWorkflowUser.ColumnEdit = CommonTasks.GetRepItemLookup(USER_BLL.MyBLL.DAL.Select_All(), "NAME", "ID");
+        }
+        private void ClearControls()
+        {		
+			txtWorkflowRoleName.Text = "";
+			txtDescription.Text = "";
+			ckbIsActive.Checked = false;
+        }
+        private void SetControlsReadOnly(bool state)
+        {		
+			txtWorkflowRoleName.Properties.ReadOnly = state;
+			txtDescription.Properties.ReadOnly = state;
+			ckbIsActive.Properties.ReadOnly = true;
+        }      
+        private void SetButtonsActiviation(string btnName, bool IsEnabled)
+        {
+            btnCancel.Enabled = IsEnabled;
+            switch (btnName)
+            {
+                case "btnAdd": btnUpdate.Enabled = !IsEnabled;
+                    btnDelete.Enabled = !IsEnabled;
+                    btnSearch.Enabled = !IsEnabled;
+                    break;
+
+                case "btnUpdate": btnAdd.Enabled = !IsEnabled;
+                    btnDelete.Enabled = !IsEnabled;
+                    btnSearch.Enabled = !IsEnabled;
+                    break;
+                case "btnDelete": btnAdd.Enabled = !IsEnabled;
+                    btnUpdate.Enabled = !IsEnabled;
+                    btnSearch.Enabled = !IsEnabled;
+                    break;
+                case "btnCancel": btnAdd.Enabled = !IsEnabled;
+                    btnUpdate.Enabled = !IsEnabled;
+                    btnSearch.Enabled = !IsEnabled;
+                    btnDelete.Enabled = !IsEnabled;
+                    btnAdd.Caption = "Add New";
+                    btnUpdate.Caption = "Update";
+                    btnDelete.Caption = "Delete";
+                    break;
+            }
+        }
+        private WORKFLOWROLE GetCurrentWorkflowrole()
+        {
+            WORKFLOWROLE rec = new WORKFLOWROLE();
+            rec.ID = InMemId;
+			rec.WORKFLOWROLENAME = txtWorkflowRoleName.Text;
+			rec.DESCRIPTION = txtDescription.Text;
+			rec.ISACTIVE = ckbIsActive.Checked;
+            return rec;
+        }
+     
+        private void DisplayWorkflowrole(WORKFLOWROLE rec)
+        {
+            InMemId = rec.ID;
+			txtWorkflowRoleName.Text = rec.WORKFLOWROLENAME;
+			txtDescription.Text = rec.DESCRIPTION;
+			ckbIsActive.Checked = rec.ISACTIVE==true?true:false;
+        }
+        
+        #endregion
+        
+        #region  "Search Activities"
+        
+        private void btnSearch_Click(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            SEARCHFORM_UI frm = new SEARCHFORM_UI();
+            frm.SearchSelection +=new SearchSelectionHandler(frm_SearchSelection);
+            frm.SearchSource = DataAccessLogic.WORKFLOWROLE_DAL.Singleton_Instance.Select_All();
+            frm.Visible = true;
+        }
+
+        public void frm_SearchSelection(object sender, SearchSelectionEventArg e)
+        {
+            WORKFLOWROLE rec = e.SelectedObject as WORKFLOWROLE;
+            DisplayWorkflowrole(rec);
+            SetControlsReadOnly(true);
+            tabbedControlGroup1.SelectedTabPage = tabbedControlGroup1.TabPages[0];
+        }
+
+        #endregion 
+        
+        private void btnAdd_Click(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            if (btnAdd.Caption == "Add New")
+            {
+                this.ClearControls();
+                this.SetControlsReadOnly(false);
+                this.SetButtonsActiviation(btnAdd.Name,true);
+                this.btnAdd.Caption = "Save Item";
+                ckbIsActive.Checked = true;
+            }
+            else
+            {
+                WORKFLOWROLE rec = GetCurrentWorkflowrole();
+				rec.CurrentState = RECORDSTATE.Record_Added;		
+                WORKFLOWROLE_BLL.MyBLL.Save(rec);
+                DisplayWorkflowrole(rec);
+                this.SetControlsReadOnly(true);
+                this.SetButtonsActiviation(btnAdd.Name, false);
+                this.btnAdd.Caption = "Add New";
+            }
+        }
+        private void btnUpdate_Click(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            if (btnUpdate.Caption == "Update")
+            {
+                this.btnUpdate.Caption = "Apply Changes";
+                this.SetControlsReadOnly(false);
+                this.SetButtonsActiviation(btnUpdate.Name, true);
+            }
+            else
+            {
+                 WORKFLOWROLE rec = GetCurrentWorkflowrole();
+                if (rec.ID != null)
+                {
+					rec.CurrentState = RECORDSTATE.Record_Updated;
+                    WORKFLOWROLE_BLL.MyBLL.Save(rec);					
+                    this.SetButtonsActiviation(btnUpdate.Name, false);
+                    this.SetControlsReadOnly(true);
+                    this.btnUpdate.Caption = "Update";
+                }
+                else
+                    MessageBox.Show("Please Select a Valid Record to Update ", "  ALERT!", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+        private void btnDelete_Click(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            if (btnDelete.Caption == "Delete")            
+            {   
+                this.btnDelete.Caption = "Confirm Delete";                
+                this.SetButtonsActiviation(btnDelete.Name, true);               
+            }
+            else
+            {
+                WORKFLOWROLE rec = GetCurrentWorkflowrole();
+                if (rec.ID != null)
+                {
+					rec.CurrentState = RECORDSTATE.Record_Deleted;
+                    WORKFLOWROLE_BLL.MyBLL.Save(rec);                   
+                    this.btnDelete.Caption = "Delete";
+                    this.ClearControls();
+                    this.SetButtonsActiviation(btnDelete.Name, false);
+                }
+                else
+                    MessageBox.Show("Please Select a Valid Record to Delete ", "ALERT!", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void btnCancel_Click(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            if (btnUpdate.Caption == "Apply Changes" || btnDelete.Caption == "Confirm Delete")
+            {
+				if(InMemId != null)
+					DisplayWorkflowrole(WORKFLOWROLE_BLL.MyBLL.DAL.SelectBy_PK(InMemId));
+            }
+            else
+                this.ClearControls();
+            this.SetControlsReadOnly(true);
+            this.SetButtonsActiviation(btnCancel.Name, false);
+        }
+        
+        private void btnQuit_Click(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            this.Close();
+        }
+
+        private void btnAddworkflowUser_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            if (InMemId != null)
+            {
+                SEARCHFORM_UI frm = new SEARCHFORM_UI();
+                frm.SearchSelection += new SearchSelectionHandler(OnWorkflowUserSelection);
+                frm.SearchSource = USER_BLL.MyBLL.DAL.Select_NonWorkflowUser(InMemId);
+                frm.Visible = true;
+            }
+            else
+                CommonTasks.ShowPopup("Please Select a Valid WorkflowRole before adding users to it.");
+        }
+
+        public void OnWorkflowUserSelection(object sender, SearchSelectionEventArg e)
+        {
+            USER rec = e.SelectedObject as USER;
+            if (rec != null)
+            {
+                WORKFLOWUSER workflowUser = new WORKFLOWUSER(); ;
+                workflowUser.WORKFLOWROLEID = InMemId;
+                workflowUser.WORKFLOWUSERID = rec.ID;
+                workflowUser.ASSIGNEDDATE = DateTime.Now;
+                workflowUser.CurrentState = RECORDSTATE.Record_Added;               
+                WORKFLOWUSER_BLL.MyBLL.Save(workflowUser);
+                RefreshWorkflowUsersGrid();
+            }
+        }
+
+       
+
+        private void tabbedControlGroup1_SelectedPageChanged(object sender, DevExpress.XtraLayout.LayoutTabPageChangedEventArgs e)
+        {
+            if (e.Page.Text == "Workflow Users")
+            {
+                RefreshWorkflowUsersGrid();
+            }
+        }
+
+        private void RefreshWorkflowUsersGrid()
+        {
+            if (InMemId != null)
+                gcWorkflowUsers.DataSource = WORKFLOWUSER_BLL.MyBLL.DAL.Get_WorkflowUsers(InMemId);
+            else
+                CommonTasks.ShowPopup("Please Select a Valid User before Proceeding. !");
+        }
+
+        private void gvWorkflowUsers_PopupMenuShowing(object sender, DevExpress.XtraGrid.Views.Grid.PopupMenuShowingEventArgs e)
+        {
+            if (e.MenuType == GridMenuType.Row)
+            {
+                e.Menu.Items.Clear();
+                gvWorkflowUsers.FocusedRowHandle = e.HitInfo.RowHandle;
+                var mitmUnAssignRole = new DXMenuItem("UnAssign", OnUnAssignClicked, AJM.Properties.Resources.Cancel_16);
+                e.Menu.Items.Add(mitmUnAssignRole);
+
+            }
+        }
+        private void OnUnAssignClicked(object sender, EventArgs e)
+        {
+            var wfUser = gvWorkflowUsers.GetFocusedRow() as WORKFLOWUSER;
+            if (wfUser != null)
+            {
+                wfUser.CurrentState = RECORDSTATE.Record_Deleted;
+                WORKFLOWUSER_BLL.MyBLL.Save(wfUser);
+                RefreshWorkflowUsersGrid();
+            }
+
+        }
+      
+    }
+}
+
+
+
+
+

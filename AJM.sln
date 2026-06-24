@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36915.13
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AJM", "AJM.csproj", "{6FFE518C-7055-4E3E-972B-598CBB7A811D}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		AJM_PROD_CONFIG|Any CPU = AJM_PROD_CONFIG|Any CPU
+		AJM_TEST_CONFIG|Any CPU = AJM_TEST_CONFIG|Any CPU
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{6FFE518C-7055-4E3E-972B-598CBB7A811D}.AJM_PROD_CONFIG|Any CPU.ActiveCfg = AJM_PROD_CONFIG|Any CPU
+		{6FFE518C-7055-4E3E-972B-598CBB7A811D}.AJM_PROD_CONFIG|Any CPU.Build.0 = AJM_PROD_CONFIG|Any CPU
+		{6FFE518C-7055-4E3E-972B-598CBB7A811D}.AJM_TEST_CONFIG|Any CPU.ActiveCfg = AJM_TEST_CONFIG|Any CPU
+		{6FFE518C-7055-4E3E-972B-598CBB7A811D}.AJM_TEST_CONFIG|Any CPU.Build.0 = AJM_TEST_CONFIG|Any CPU
+		{6FFE518C-7055-4E3E-972B-598CBB7A811D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6FFE518C-7055-4E3E-972B-598CBB7A811D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6FFE518C-7055-4E3E-972B-598CBB7A811D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6FFE518C-7055-4E3E-972B-598CBB7A811D}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {F92AB81C-B7AA-47A5-92BB-D7E61AF6CB10}
+	EndGlobalSection
+EndGlobal
